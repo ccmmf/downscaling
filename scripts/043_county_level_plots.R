@@ -70,7 +70,8 @@ safe_key <- function(x) stringr::str_replace_all(x, "[^A-Za-z0-9]+", "_")
 
 # legend unit labels.
 # pools: Mg C or Mg C/ha (from 040, kg/m2 -> Mg/ha).
-# fluxes: kg gas/yr or kg gas/ha/yr (from 040, kg/m2/s -> kg/ha/yr).
+# fluxes: kg gas/yr or kg gas/ha/yr. 040 writes calendar-year totals in
+# kg N or kg C per ha per yr; the gas factors below convert to gas mass.
 format_unit_label <- function(model_output,
                               map_type = c("county_total", "density",
                                            "diff_total", "diff_density")) {
