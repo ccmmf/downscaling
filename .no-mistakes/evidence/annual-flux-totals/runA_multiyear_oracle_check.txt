@@ -1,0 +1,18 @@
+  model_output ensemble n_fields  annual_2023      new_min      new_max old_jun2024_rate_x_365.25     base_min     base_max
+1     N2O_flux        1       78  5.028480000  5.028480000  5.028480000              10.256220000 10.256220000 10.256220000
+2     N2O_flux        2       78  7.542720000  7.542720000  7.542720000              15.384330000 15.384330000 15.384330000
+3     CH4_flux        1       78  0.000502848  0.000502848  0.000502848               0.001025622  0.001025622  0.001025622
+4     CH4_flux        2       78 -0.001005696 -0.001005696 -0.001005696              -0.002051244 -0.002051244 -0.002051244
+
+NEW 040: every field's flux density equals the oracle 2023 calendar-year total: TRUE 
+BASE 040: flux density equals last-month rate x 365.25 d (old bug): TRUE 
+CH4 sign kept (member 2 negative, member 1 positive, none zeroed): TRUE 
+  model_output ensemble delta_oracle         dmin         dmax
+1     N2O_flux        1  0.838080000  0.838080000  0.838080000
+2     N2O_flux        2  1.257120000  1.257120000  1.257120000
+3     CH4_flux        1  0.000083808  0.000083808  0.000083808
+4     CH4_flux        2 -0.000167616 -0.000167616 -0.000167616
+NEW 040: flux delta = 2023 total - 2022 total (oracle): TRUE 
+TotSoilCarb rows new/base: 156 156  density range new: 62.0965 76.44852  base: 61.80493 76.45738 
+metadata density_per_ha: Predicted density per hectare. Pools: Mg C/ha at end_date (monthly mean). Fluxes: calendar-year total for the last full year, in native element mass: kg N/ha/yr for N2O_flux (N2O-N) and kg C/ha/yr for CH4_flux (CH4-C); multiply by 44/28 or 16/12 for gas mass. 
+metadata start/end: 2022-01-01 2024-06-01 

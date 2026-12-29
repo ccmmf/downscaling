@@ -1,0 +1,386 @@
+2026-12-29 21:20:36.993857 INFO   [console] : 
+   ***Starting Downscaling and Aggregation*** 
+2026-12-29 21:20:37.63438 INFO   [console] : 
+   Scenario mode: baseline 
+2026-12-29 21:20:37.635696 INFO   [console] : 
+   Loaded ensemble data: 1296 rows; 18 unique site_ids; 2 ensembles; 2 
+   PFTs; 1 scenarios; 3 variables (carbon pools) in file; load_time_s= 0.62 
+2026-12-29 21:20:37.663913 INFO   [log_mem] : 
+   After loading ensemble data :: Memory ~ 119.4 MB 
+2026-12-29 21:20:38.507758 INFO   [console] : 
+   Downscaling will be performed for these PFTs: annual crop, woody 
+   perennial crop 
+2026-12-29 21:20:38.517445 INFO   [console] : 
+   Loaded covariates: 78 sites x 3 numeric predictors; load_time_s= 0.01 
+2026-12-29 21:20:38.54965 INFO   [log_mem] : 
+   After loading covariates :: Memory ~ 189 MB 
+2026-12-29 21:20:38.554123 INFO   [console] : 
+   Downscaling will use these covariates: 
+  
+   cov1, cov2, cov3 
+2026-12-29 21:20:38.57349 INFO   [console] : 
+   Loaded 18 design points from site_info.csv 
+[1] TRUE
+2026-12-29 21:20:38.601861 INFO   [console] : 
+   Prediction targets: 78 of 78 fields have covariates 
+2026-12-29 21:20:38.60761 INFO   [console] : 
+   Development mode: will sample up to 10k prediction sites per PFT 
+2026-12-29 21:20:38.623821 INFO   [console] : 
+   0 design points predicted outside their attribute PFT; dropped from 
+   output 
+2026-12-29 21:20:38.633901 INFO   [console] : 
+   Sites per PFT: annual crop=40; woody perennial crop=38 
+2026-12-29 21:20:38.662412 INFO   [log_mem] : 
+   After computing sites per PFT :: Memory ~ 199.1 MB 
+2026-12-29 21:20:38.826421 INFO   [console] : 
+   Processing scenario: baseline 
+2026-12-29 21:20:38.827419 INFO   [console] : 
+   [Progress 1/8] baseline / TotSoilCarb / annual crop at 2026-12-29 
+   21:20:38 
+2026-12-29 21:20:38.83657 INFO   [console] : 
+   Training sites: 10 ; coords: 10 
+2026-12-29 21:20:38.87847 INFO   [PEcAnAssimSequential::subset_ensemble] : 
+   Ensemble data subset completed successfully. 
+2026-12-29 21:20:38.890742 INFO   [PEcAnAssimSequential::ensemble_downscale] : 
+   Start downscaling with 2 ensembles. 
+2026-12-29 21:20:39.093094 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 1 of 2 with 9 training points.  and 1 testing 
+   points. 
+ Progress: ────────────────────────────────                                 100% Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:39.117901 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 2 of 2 with 6 training points.  and 4 testing 
+   points. 
+2026-12-29 21:20:39.124767 INFO   [...furrr_fn] : 
+   Predicting for ensemble 1 of 2 with 10 design points. 
+2026-12-29 21:20:39.133547 INFO   [...furrr_fn] : 
+   Prediction for ensemble 1 completed in 0 seconds. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:39.144984 INFO   [...furrr_fn] : 
+   Predicting for ensemble 2 of 2 with 10 design points. 
+2026-12-29 21:20:39.153361 INFO   [...furrr_fn] : 
+   Prediction for ensemble 2 completed in 0 seconds. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:39.182324 INFO   [console] : 
+   Completed downscaling for TotSoilCarb ( annual crop ) in 0.34 s; 
+   n_pred_sites= 10 n_train_sites= 10 
+2026-12-29 21:20:39.208823 INFO   [log_mem] : 
+   After downscaling TotSoilCarb (annual crop) :: Memory ~ 213.3 MB 
+2026-12-29 21:20:39.218028 INFO   [PEcAnAssimSequential::subset_ensemble] : 
+   Ensemble data subset completed successfully. 
+2026-12-29 21:20:39.229917 INFO   [PEcAnAssimSequential::ensemble_downscale] : 
+   Start downscaling with 2 ensembles. 
+ Progress: ────────────────────────────────                                 100%2026-12-29 21:20:39.418717 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 1 of 2 with 8 training points.  and 2 testing 
+   points. 
+2026-12-29 21:20:39.427365 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 2 of 2 with 7 training points.  and 3 testing 
+   points. 
+2026-12-29 21:20:39.439366 INFO   [...furrr_fn] : 
+   Predicting for ensemble 1 of 2 with 10 design points. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:39.445462 INFO   [...furrr_fn] : 
+   Prediction for ensemble 1 completed in 0 seconds. 
+2026-12-29 21:20:39.446979 INFO   [...furrr_fn] : 
+   Predicting for ensemble 2 of 2 with 10 design points. 
+2026-12-29 21:20:39.452674 INFO   [...furrr_fn] : 
+   Prediction for ensemble 2 completed in 0 seconds. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:39.688684 INFO   [console] : 
+   [Progress 1/8] Finished TotSoilCarb (annual crop); iter_time_s=0.86; 
+   elapsed_total_s=1.02 
+2026-12-29 21:20:39.689673 INFO   [console] : 
+   [Progress 2/8] baseline / TotSoilCarb / woody perennial crop at 
+   2026-12-29 21:20:39 
+2026-12-29 21:20:39.70245 INFO   [console] : 
+   Training sites: 8 ; coords: 8 
+2026-12-29 21:20:39.71321 INFO   [PEcAnAssimSequential::subset_ensemble] : 
+   Ensemble data subset completed successfully. 
+2026-12-29 21:20:39.721067 INFO   [PEcAnAssimSequential::ensemble_downscale] : 
+   Start downscaling with 2 ensembles. 
+ Progress: ────────────────────────────────                                 100%2026-12-29 21:20:39.861156 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 1 of 2 with 5 training points.  and 3 testing 
+   points. 
+2026-12-29 21:20:39.873485 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 2 of 2 with 7 training points.  and 1 testing 
+   points. 
+2026-12-29 21:20:39.874698 INFO   [...furrr_fn] : 
+   Predicting for ensemble 1 of 2 with 8 design points. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:39.880785 INFO   [...furrr_fn] : 
+   Prediction for ensemble 1 completed in 0 seconds. 
+2026-12-29 21:20:39.887319 INFO   [...furrr_fn] : 
+   Predicting for ensemble 2 of 2 with 8 design points. 
+2026-12-29 21:20:39.893763 INFO   [...furrr_fn] : 
+   Prediction for ensemble 2 completed in 0 seconds. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:39.909549 INFO   [console] : 
+   Completed downscaling for TotSoilCarb ( woody perennial crop ) in 0.2 s; 
+   n_pred_sites= 8 n_train_sites= 8 
+2026-12-29 21:20:39.926932 INFO   [log_mem] : 
+   After downscaling TotSoilCarb (woody perennial crop) :: Memory ~ 214.5 
+   MB 
+2026-12-29 21:20:39.933604 INFO   [PEcAnAssimSequential::subset_ensemble] : 
+   Ensemble data subset completed successfully. 
+2026-12-29 21:20:39.945505 INFO   [PEcAnAssimSequential::ensemble_downscale] : 
+   Start downscaling with 2 ensembles. 
+ Progress: ────────────────────────────────                                 100%2026-12-29 21:20:40.116728 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 1 of 2 with 7 training points.  and 1 testing 
+   points. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:40.127146 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 2 of 2 with 5 training points.  and 3 testing 
+   points. 
+2026-12-29 21:20:40.135428 INFO   [...furrr_fn] : 
+   Predicting for ensemble 1 of 2 with 8 design points. 
+2026-12-29 21:20:40.144273 INFO   [...furrr_fn] : 
+   Prediction for ensemble 1 completed in 0 seconds. 
+2026-12-29 21:20:40.145932 INFO   [...furrr_fn] : 
+   Predicting for ensemble 2 of 2 with 8 design points. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:40.155763 INFO   [...furrr_fn] : 
+   Prediction for ensemble 2 completed in 0.01 seconds. 
+2026-12-29 21:20:40.293099 INFO   [console] : 
+   [Progress 2/8] Finished TotSoilCarb (woody perennial crop); 
+   iter_time_s=0.60; elapsed_total_s=1.62 
+2026-12-29 21:20:40.294198 INFO   [console] : 
+   [Progress 3/8] baseline / AGB / annual crop at 2026-12-29 21:20:40 
+2026-12-29 21:20:40.296689 WARN   [console] : 
+   No data for baseline :: annual crop :: AGB - skipping 
+2026-12-29 21:20:40.297479 INFO   [console] : 
+   [Progress 4/8] baseline / AGB / woody perennial crop at 2026-12-29 
+   21:20:40 
+2026-12-29 21:20:40.299741 WARN   [console] : 
+   No data for baseline :: woody perennial crop :: AGB - skipping 
+2026-12-29 21:20:40.300638 INFO   [console] : 
+   [Progress 5/8] baseline / N2O_flux / annual crop at 2026-12-29 21:20:40 
+2026-12-29 21:20:40.309078 INFO   [console] : 
+   Training sites: 10 ; coords: 10 
+2026-12-29 21:20:40.319948 INFO   [PEcAnAssimSequential::subset_ensemble] : 
+   Ensemble data subset completed successfully. 
+2026-12-29 21:20:40.321839 WARN   [downscale_model_output] : 
+   Removed 1 rows with NA predictions for pool N2O_flux ( 5 % of data) 
+2026-12-29 21:20:40.329026 INFO   [PEcAnAssimSequential::ensemble_downscale] : 
+   Start downscaling with 2 ensembles. 
+ Progress: ────────────────────────────────                                 100%2026-12-29 21:20:40.481679 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 1 of 2 with 7 training points.  and 2 testing 
+   points. 
+2026-12-29 21:20:40.489717 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 2 of 2 with 7 training points.  and 3 testing 
+   points. 
+2026-12-29 21:20:40.495431 INFO   [...furrr_fn] : 
+   Predicting for ensemble 1 of 2 with 10 design points. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:40.501411 INFO   [...furrr_fn] : 
+   Prediction for ensemble 1 completed in 0 seconds. 
+2026-12-29 21:20:40.503335 INFO   [...furrr_fn] : 
+   Predicting for ensemble 2 of 2 with 10 design points. 
+2026-12-29 21:20:40.509091 INFO   [...furrr_fn] : 
+   Prediction for ensemble 2 completed in 0 seconds. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:40.525328 INFO   [console] : 
+   Completed downscaling for N2O_flux ( annual crop ) in 0.21 s; 
+   n_pred_sites= 10 n_train_sites= 10 
+2026-12-29 21:20:40.546347 INFO   [log_mem] : 
+   After downscaling N2O_flux (annual crop) :: Memory ~ 216.1 MB 
+2026-12-29 21:20:40.547399 WARN   [console] : 
+   Only one date ( 2024-01-01 ) for baseline :: annual crop :: N2O_flux ; 
+   skipping the start-date fit and delta 
+2026-12-29 21:20:40.647453 INFO   [console] : 
+   [Progress 5/8] Finished N2O_flux (annual crop); iter_time_s=0.35; 
+   elapsed_total_s=1.98 
+2026-12-29 21:20:40.649344 INFO   [console] : 
+   [Progress 6/8] baseline / N2O_flux / woody perennial crop at 2026-12-29 
+   21:20:40 
+2026-12-29 21:20:40.670263 INFO   [console] : 
+   Training sites: 8 ; coords: 8 
+2026-12-29 21:20:40.682889 INFO   [PEcAnAssimSequential::subset_ensemble] : 
+   Ensemble data subset completed successfully. 
+2026-12-29 21:20:40.691337 INFO   [PEcAnAssimSequential::ensemble_downscale] : 
+   Start downscaling with 2 ensembles. 
+ Progress: ────────────────────────────────                                 100%2026-12-29 21:20:40.837909 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 1 of 2 with 7 training points.  and 1 testing 
+   points. 
+2026-12-29 21:20:40.853713 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 2 of 2 with 5 training points.  and 3 testing 
+   points. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:40.859408 INFO   [...furrr_fn] : 
+   Predicting for ensemble 1 of 2 with 8 design points. 
+2026-12-29 21:20:40.865406 INFO   [...furrr_fn] : 
+   Prediction for ensemble 1 completed in 0 seconds. 
+2026-12-29 21:20:40.867284 INFO   [...furrr_fn] : 
+   Predicting for ensemble 2 of 2 with 8 design points. 
+2026-12-29 21:20:40.872882 INFO   [...furrr_fn] : 
+   Prediction for ensemble 2 completed in 0 seconds. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:40.887092 INFO   [console] : 
+   Completed downscaling for N2O_flux ( woody perennial crop ) in 0.21 s; 
+   n_pred_sites= 8 n_train_sites= 8 
+2026-12-29 21:20:40.907175 INFO   [log_mem] : 
+   After downscaling N2O_flux (woody perennial crop) :: Memory ~ 216.9 MB 
+2026-12-29 21:20:40.908487 WARN   [console] : 
+   Only one date ( 2024-01-01 ) for baseline :: woody perennial crop :: 
+   N2O_flux ; skipping the start-date fit and delta 
+2026-12-29 21:20:41.04276 INFO   [console] : 
+   [Progress 6/8] Finished N2O_flux (woody perennial crop); 
+   iter_time_s=0.39; elapsed_total_s=2.37 
+2026-12-29 21:20:41.043964 INFO   [console] : 
+   [Progress 7/8] baseline / CH4_flux / annual crop at 2026-12-29 21:20:41 
+2026-12-29 21:20:41.05368 INFO   [console] : 
+   Training sites: 10 ; coords: 10 
+2026-12-29 21:20:41.065426 INFO   [PEcAnAssimSequential::subset_ensemble] : 
+   Ensemble data subset completed successfully. 
+2026-12-29 21:20:41.0744 INFO   [PEcAnAssimSequential::ensemble_downscale] : 
+   Start downscaling with 2 ensembles. 
+ Progress: ────────────────────────────────                                 100%2026-12-29 21:20:41.215193 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 1 of 2 with 7 training points.  and 3 testing 
+   points. 
+2026-12-29 21:20:41.224916 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 2 of 2 with 8 training points.  and 2 testing 
+   points. 
+2026-12-29 21:20:41.228412 INFO   [...furrr_fn] : 
+   Predicting for ensemble 1 of 2 with 10 design points. 
+2026-12-29 21:20:41.2341 INFO   [...furrr_fn] : 
+   Prediction for ensemble 1 completed in 0 seconds. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:41.238415 INFO   [...furrr_fn] : 
+   Predicting for ensemble 2 of 2 with 10 design points. 
+2026-12-29 21:20:41.244103 INFO   [...furrr_fn] : 
+   Prediction for ensemble 2 completed in 0 seconds. 
+2026-12-29 21:20:41.260128 INFO   [console] : 
+   Completed downscaling for CH4_flux ( annual crop ) in 0.2 s; 
+   n_pred_sites= 10 n_train_sites= 10 
+2026-12-29 21:20:41.280996 INFO   [log_mem] : 
+   After downscaling CH4_flux (annual crop) :: Memory ~ 217.6 MB 
+2026-12-29 21:20:41.282315 WARN   [console] : 
+   Only one date ( 2024-01-01 ) for baseline :: annual crop :: CH4_flux ; 
+   skipping the start-date fit and delta 
+2026-12-29 21:20:41.399929 INFO   [console] : 
+   [Progress 7/8] Finished CH4_flux (annual crop); iter_time_s=0.36; 
+   elapsed_total_s=2.73 
+2026-12-29 21:20:41.401001 INFO   [console] : 
+   [Progress 8/8] baseline / CH4_flux / woody perennial crop at 2026-12-29 
+   21:20:41 
+2026-12-29 21:20:41.410316 INFO   [console] : 
+   Training sites: 8 ; coords: 8 
+2026-12-29 21:20:41.421492 INFO   [PEcAnAssimSequential::subset_ensemble] : 
+   Ensemble data subset completed successfully. 
+2026-12-29 21:20:41.429934 INFO   [PEcAnAssimSequential::ensemble_downscale] : 
+   Start downscaling with 2 ensembles. 
+ Progress: ────────────────────────────────                                 100%2026-12-29 21:20:41.581709 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 1 of 2 with 7 training points.  and 1 testing 
+   points. 
+2026-12-29 21:20:41.590883 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 2 of 2 with 5 training points.  and 3 testing 
+   points. 
+2026-12-29 21:20:41.595427 INFO   [...furrr_fn] : 
+   Predicting for ensemble 1 of 2 with 8 design points. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:41.601444 INFO   [...furrr_fn] : 
+   Prediction for ensemble 1 completed in 0 seconds. 
+2026-12-29 21:20:41.604256 INFO   [...furrr_fn] : 
+   Predicting for ensemble 2 of 2 with 8 design points. 
+2026-12-29 21:20:41.610003 INFO   [...furrr_fn] : 
+   Prediction for ensemble 2 completed in 0 seconds. 
+2026-12-29 21:20:41.624921 INFO   [console] : 
+   Completed downscaling for CH4_flux ( woody perennial crop ) in 0.21 s; 
+   n_pred_sites= 8 n_train_sites= 8 
+2026-12-29 21:20:41.6505 INFO   [log_mem] : 
+   After downscaling CH4_flux (woody perennial crop) :: Memory ~ 218.8 MB 
+2026-12-29 21:20:41.651954 WARN   [console] : 
+   Only one date ( 2024-01-01 ) for baseline :: woody perennial crop :: 
+   CH4_flux ; skipping the start-date fit and delta 
+2026-12-29 21:20:41.788023 INFO   [console] : 
+   [Progress 8/8] Finished CH4_flux (woody perennial crop); 
+   iter_time_s=0.39; elapsed_total_s=3.12 
+Warning messages:
+1: In randomForest.default(m, y, ...) :
+  The response has five or fewer unique values.  Are you sure you want to do regression?
+2: In randomForest.default(m, y, ...) :
+  The response has five or fewer unique values.  Are you sure you want to do regression?
+3: In randomForest.default(m, y, ...) :
+  The response has five or fewer unique values.  Are you sure you want to do regression?
+4: In randomForest.default(m, y, ...) :
+  The response has five or fewer unique values.  Are you sure you want to do regression?
+5: In randomForest.default(m, y, ...) :
+  The response has five or fewer unique values.  Are you sure you want to do regression?
+6: In randomForest.default(m, y, ...) :
+  The response has five or fewer unique values.  Are you sure you want to do regression?
+7: In randomForest.default(m, y, ...) :
+  The response has five or fewer unique values.  Are you sure you want to do regression?
+8: In randomForest.default(m, y, ...) :
+  The response has five or fewer unique values.  Are you sure you want to do regression?
+9: In randomForest.default(m, y, ...) :
+  The response has five or fewer unique values.  Are you sure you want to do regression?
+10: In randomForest.default(m, y, ...) :
+  The response has five or fewer unique values.  Are you sure you want to do regression?
+2026-12-29 21:20:41.78934 INFO   [console] : 
+   Downscaling loop complete; total_elapsed_s= 3.12 
+2026-12-29 21:20:41.806927 INFO   [log_mem] : 
+   Post primary downscaling loop :: Memory ~ 219.4 MB 
+2026-12-29 21:20:41.807835 INFO   [console] : 
+   Finished downscaling. 
+2026-12-29 21:20:41.808467 INFO   [console] : 
+   Downscaling model results for each ensemble member: 
+2026-12-29 21:20:41.850733 INFO   [console] : 
+   Median downscaling model metrics: 
+
+
+|model_output                                |     mean|   RMSE|    MAE|   R2|    CV|
+|:-------------------------------------------|--------:|------:|------:|----:|-----:|
+|baseline::annual crop::TotSoilCarb          | 7.250000| 0.3580| 0.2780| -Inf| 4.995|
+|baseline::woody perennial crop::TotSoilCarb | 6.550000| 0.4965| 0.3815| -Inf| 7.745|
+|baseline::annual crop::N2O_flux             | 0.000685| 0.0000| 0.0000| -Inf| 0.000|
+|baseline::woody perennial crop::N2O_flux    | 0.000685| 0.0000| 0.0000| -Inf| 0.000|
+|baseline::annual crop::CH4_flux             | 0.000000| 0.0000| 0.0000| -Inf| 0.000|
+|baseline::woody perennial crop::CH4_flux    | 0.000000| 0.0000| 0.0000| -Inf| 0.000|
+2026-12-29 21:20:41.881385 INFO   [console] : 
+   Computed median metrics in 0.07 s 
+2026-12-29 21:20:41.948105 INFO   [console] : 
+   Building mixed scenario 'woody + annual' using overlap (incremental) 
+   with 50% annual cover 
+2026-12-29 21:20:42.000138 INFO   [PEcAnAssimSequential::subset_ensemble] : 
+   Ensemble data subset completed successfully. 
+2026-12-29 21:20:42.007764 INFO   [PEcAnAssimSequential::ensemble_downscale] : 
+   Start downscaling with 2 ensembles. 
+ Progress: ────────────────────────────────                                 100%2026-12-29 21:20:42.149505 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 1 of 2 with 8 training points.  and 2 testing 
+   points. 
+2026-12-29 21:20:42.158422 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 2 of 2 with 7 training points.  and 3 testing 
+   points. 
+2026-12-29 21:20:42.163119 INFO   [...furrr_fn] : 
+   Predicting for ensemble 1 of 2 with 18 design points. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:42.169246 INFO   [...furrr_fn] : 
+   Prediction for ensemble 1 completed in 0 seconds. 
+2026-12-29 21:20:42.171934 INFO   [...furrr_fn] : 
+   Predicting for ensemble 2 of 2 with 18 design points. 
+2026-12-29 21:20:42.178208 INFO   [...furrr_fn] : 
+   Prediction for ensemble 2 completed in 0 seconds. 
+2026-12-29 21:20:42.206212 INFO   [PEcAnAssimSequential::subset_ensemble] : 
+   Ensemble data subset completed successfully. 
+2026-12-29 21:20:42.218846 INFO   [PEcAnAssimSequential::ensemble_downscale] : 
+   Start downscaling with 2 ensembles. 
+ Progress: ────────────────────────────────                                 100%2026-12-29 21:20:42.37421 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 1 of 2 with 6 training points.  and 4 testing 
+   points. 
+2026-12-29 21:20:42.380853 INFO   [...furrr_fn] : 
+   Fitting model for ensemble 2 of 2 with 9 training points.  and 1 testing 
+   points. 
+2026-12-29 21:20:42.386369 INFO   [...furrr_fn] : 
+   Predicting for ensemble 1 of 2 with 18 design points. 
+ Progress: ──────────────────────────────────────────────────────────────── 100%2026-12-29 21:20:42.392237 INFO   [...furrr_fn] : 
+   Prediction for ensemble 1 completed in 0 seconds. 
+2026-12-29 21:20:42.394797 INFO   [...furrr_fn] : 
+   Predicting for ensemble 2 of 2 with 18 design points. 
+2026-12-29 21:20:42.400741 INFO   [...furrr_fn] : 
+   Prediction for ensemble 2 completed in 0 seconds. 
+2026-12-29 21:20:42.41663 WARN   [console] : 
+   Missing components for mixed scenario in pool TotSoilCarb ; skipping 
+2026-12-29 21:20:42.41969 WARN   [console] : 
+   No annual ensemble data for pool AGB ; skipping mixed for this pool 
+2026-12-29 21:20:42.424624 WARN   [console] : 
+   Only one date ( 2024-01-01 ) for annual crop :: N2O_flux ; skipping the 
+   start-date fit and mixed scenario for this pool 
+2026-12-29 21:20:42.429425 WARN   [console] : 
+   Only one date ( 2024-01-01 ) for annual crop :: CH4_flux ; skipping the 
+   start-date fit and mixed scenario for this pool 
+2026-12-29 21:20:42.438249 INFO   [write_output] : 
+   Downscaled predictions written to 
+   /tmp/nm-test-SKKb/runB/downscale/downscaled_preds.csv 
+2026-12-29 21:20:42.461203 INFO   [write_output] : 
+   Training site list written to 
+   /tmp/nm-test-SKKb/runB/downscale/training_sites.csv 
+2026-12-29 21:20:42.495949 INFO   [write_output] : 
+   Delta predictions written to 
+   /tmp/nm-test-SKKb/runB/downscale/downscaled_deltas.csv 
+2026-12-29 21:20:42.497426 INFO   [console] : 
+   Total script elapsed time (s): 5.63 
+2026-12-29 21:20:42.521044 INFO   [log_mem] : 
+   End of script :: Memory ~ 221.4 MB 
+exit=0

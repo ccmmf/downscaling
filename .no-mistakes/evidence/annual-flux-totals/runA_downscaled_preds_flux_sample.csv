@@ -1,0 +1,7 @@
+site_id,scenario,pft,ensemble,density_per_ha,total_per_field,area_ha,county,model_output
+dp01,baseline,annual crop,1,5.028480000000001,126.56684160000003,25.17,Kern,N2O_flux
+dp02,baseline,annual crop,1,5.028480000000001,110.92826880000001,22.06,Kern,N2O_flux
+dp03,baseline,annual crop,1,5.028480000000001,144.065952,28.65,Yolo,N2O_flux
+dp04,baseline,annual crop,1,5.028480000000001,166.69411200000002,33.15,Kern,N2O_flux
+dp05,baseline,annual crop,1,5.028480000000001,246.14409600000005,48.95,Yolo,N2O_flux
+dp06,baseline,annual crop,1,5.028480000000001,62.252582400000016,12.38,Yolo,N2O_flux

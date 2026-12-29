@@ -1,0 +1,17 @@
+  model_output ensemble oracle_2024_leap wrong_if_28_day_feb  n            min
+1     N2O_flux        1    5.45425920000         5.447520000 18  5.45425920000
+2     N2O_flux        2    8.18138880000         8.171280000 18  8.18138880000
+3     CH4_flux        1    0.00054542592         0.000544752 18  0.00054542592
+4     CH4_flux        2   -0.00109085184        -0.001089504 18 -0.00109085184
+             max
+1  5.45425920000
+2  8.18138880000
+3  0.00054542592
+4 -0.00109085184
+single leap year: flux density equals 366-day oracle: TRUE 
+delta rows by model_output:
+
+TotSoilCarb 
+         36 
+flux delta rows present (should be 0): 0 
+TotSoilCarb delta rows present (should be > 0): 36 

@@ -1,0 +1,17 @@
+2026-12-29 21:20:36.998214 INFO   [console] : 
+   ***Starting Downscaling and Aggregation*** 
+2026-12-29 21:20:37.639772 INFO   [console] : 
+   Scenario mode: baseline 
+2026-12-29 21:20:37.640986 INFO   [console] : 
+   Loaded ensemble data: 2593 rows; 18 unique site_ids; 2 ensembles; 2 
+   PFTs; 1 scenarios; 3 variables (carbon pools) in file; load_time_s= 0.62 
+2026-12-29 21:20:37.666847 INFO   [log_mem] : 
+   After loading ensemble data :: Memory ~ 119.3 MB 
+2026-12-29 21:20:38.012887 SEVERE [annualize_flux] : 
+   annualize_flux: 1 site/member/month groups have more than one monthly 
+   row; expected one monthly mean per month. 
+Error in PEcAn.logger::logger.severe("annualize_flux: ", nrow(dup), " site/member/month groups have more ",  : 
+  annualize_flux:  1  site/member/month groups have more  than one monthly row; expected one monthly mean per month.
+Calls: annualize_flux -> <Anonymous>
+Execution halted
+exit=1

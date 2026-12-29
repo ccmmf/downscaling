@@ -1,0 +1,23 @@
+{
+  "title": "Downscaled SIPNET Outputs",
+  "description": "SIPNET model outputs downscaled to field level using Random Forest",
+  "created": "2026-12-29 20:49:05",
+  "ensembles": [1, 2],
+  "pfts": ["annual crop", "woody perennial crop"],
+  "scenarios": "baseline",
+  "outputs_to_extract": ["TotSoilCarb", "AGB", "N2O_flux", "CH4_flux"],
+  "start_date": "2022-01-01",
+  "end_date": "2024-06-01",
+  "mixed_cover_fraction": 0.5,
+  "columns": {
+    "site_id": "Unique identifier for each field from LandIQ",
+    "pft": "Plant functional type",
+    "scenario": "Management scenario (baseline, compost, etc.)",
+    "ensemble": "Ensemble member identifier",
+    "density_per_ha": "Predicted density per hectare. Pools: Mg C/ha at end_date (monthly mean). Fluxes: calendar-year total for the last full year, in native element mass: kg N/ha/yr for N2O_flux (N2O-N) and kg C/ha/yr for CH4_flux (CH4-C); multiply by 44/28 or 16/12 for gas mass.",
+    "total_per_field": "Predicted total per field: density_per_ha * area_ha",
+    "area_ha": "Field area in hectares",
+    "county": "California county name where the field is located",
+    "model_output": "Type of SIPNET model output (e.g., AGB, TotSoilCarb, N2O_flux, CH4_flux)"
+  }
+}
