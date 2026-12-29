@@ -88,6 +88,21 @@ annualize_flux <- function(ensemble_data, flux_vars = flux_variable_names()) {
   dplyr::bind_rows(pools, annual)
 }
 
+#' Start date for a delta (end minus start) over one training slice
+#'
+#' A delta needs two different dates. Flux rows from `annualize_flux()` are
+#' dated 1 January, so a slice with one complete year has a single date, and
+#' fitting it at "start" and "end" would only measure the difference between
+#' two random forests trained on the same rows.
+#'
+#' @param datetime dates (Date or POSIXct) of the slice's rows.
+#' @return the first date as a Date, or NULL when all rows share one date.
+delta_start_date <- function(datetime) {
+  dates <- as.Date(datetime)
+  start <- min(dates)
+  if (start == max(dates)) NULL else start
+}
+
 #' Convert downscaled predictions from model units to reporting units
 #'
 #' Pools: kg C m-2 to Mg C ha-1. Fluxes, which `annualize_flux()` has already

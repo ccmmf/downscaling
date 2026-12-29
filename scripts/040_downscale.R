@@ -488,8 +488,9 @@ for (scenario_i in scenarios) {
       # Determine per-slice start and end dates and warn if ensembles disagree.
       # Pools are monthly means, so these are the first and last months; flux
       # rows are annual totals dated 1 January, so these are the first and
-      # last years.
-      slice_start_date <- as.Date(min(train_ens$datetime))
+      # last years. A slice with a single date (e.g. one complete flux year)
+      # has no start date, so it gets no start-date fit and no delta.
+      slice_start_date <- delta_start_date(train_ens$datetime)
       slice_end_date <- as.Date(max(train_ens$datetime))
       end_by_ens <- train_ens |>
         dplyr::group_by(ensemble) |>
@@ -569,13 +570,21 @@ for (scenario_i in scenarios) {
     )
     log_mem(paste0("After downscaling ", pool, " (", pft_i, ") :: "))
     # Also compute start-date predictions to enable delta maps
-    start_obj <- downscale_model_output(
-      date = slice_start_date,
-      model_output = pool,
-      train_ensemble_data = train_ens,
-      train_site_coords = train_pts,
-      pred_covariates = pred_covs
-    )
+    start_obj <- NULL
+    if (is.null(slice_start_date)) {
+      PEcAn.logger::logger.warn(
+        "Only one date (", slice_end_date, ") for ", scenario_i, "::", pft_i, "::", pool,
+        "; skipping the start-date fit and delta"
+      )
+    } else {
+      start_obj <- downscale_model_output(
+        date = slice_start_date,
+        model_output = pool,
+        train_ensemble_data = train_ens,
+        train_site_coords = train_pts,
+        pred_covariates = pred_covs
+      )
+    }
 
     # Save models and VI metrics if available from downscale outputs
     if (!is.null(result) && !is.null(result$model)) {
@@ -823,15 +832,24 @@ if (length(woody_label) == 0 || length(annual_label) == 0) {
         dplyr::distinct()
       
       # Annual predictions at start and end dates on woody sites
+      annual_start_date <- delta_start_date(train_ens_annual$datetime)
+      annual_end_date <- as.Date(max(train_ens_annual$datetime))
+      if (is.null(annual_start_date)) {
+        PEcAn.logger::logger.warn(
+          "Only one date (", annual_end_date, ") for ", annual_label, "::", pool,
+          "; skipping the start-date fit and mixed scenario for this pool"
+        )
+        next
+      }
       annual_start_obj <- downscale_model_output(
-        date = as.Date(min(train_ens_annual$datetime)),
+        date = annual_start_date,
         model_output = pool,
         train_ensemble_data = train_ens_annual,
         train_site_coords = train_pts_annual,
         pred_covariates = pred_cov_mixed
       )
       annual_end_obj <- downscale_model_output(
-        date = as.Date(max(train_ens_annual$datetime)),
+        date = annual_end_date,
         model_output = pool,
         train_ensemble_data = train_ens_annual,
         train_site_coords = train_pts_annual,

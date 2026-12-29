@@ -22,24 +22,21 @@ make_monthly <- function(variable, rate_fn, years = 2019:2020) {
   )
 }
 
-seconds_in_month <- function(datetime) {
-  lubridate::days_in_month(datetime) * 86400
-}
-
 test_that("flux annual total is the sum of monthly means times month lengths", {
   monthly <- make_monthly("N2O_flux", function(i) i * 1e-10)
   out <- annualize_flux(monthly, flux_vars = c("N2O_flux", "CH4_flux"))
 
-  expected <- monthly |>
-    dplyr::mutate(year = lubridate::year(datetime)) |>
-    dplyr::summarise(
-      total = sum(prediction * seconds_in_month(datetime)),
-      .by = year
-    )
+  # calendar month lengths; 2020 is a leap year with a 29 day February
+  days19 <- c(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+  days20 <- replace(days19, 2, 29)
+  expected <- c(
+    sum((1:12) * 1e-10 * days19 * 86400),
+    sum((13:24) * 1e-10 * days20 * 86400)
+  )
 
   expect_equal(nrow(out), 2)
   expect_equal(lubridate::year(out$datetime), c(2019, 2020))
-  expect_equal(out$prediction, expected$total)
+  expect_equal(out$prediction, expected)
   # 2020 has 366 days; a single month times a 365.25 day year is not the total
   last_month_scaled <- monthly$prediction[24] * 365.25 * 86400
   expect_false(isTRUE(all.equal(out$prediction[2], last_month_scaled)))
@@ -109,6 +106,24 @@ test_that("duplicate monthly rows are an error", {
   expect_error(
     annualize_flux(dplyr::bind_rows(monthly, monthly[1, ]), flux_vars = "N2O_flux")
   )
+})
+
+test_that("a single complete flux year gives no delta, two years and pools do", {
+  one_year <- make_monthly("N2O_flux", function(i) i * 1e-10, years = 2023)
+  out_one <- annualize_flux(one_year, flux_vars = "N2O_flux")
+  expect_equal(nrow(out_one), 1)
+  expect_null(delta_start_date(out_one$datetime))
+
+  two_years <- make_monthly("N2O_flux", function(i) i * 1e-10, years = 2022:2023)
+  out_two <- annualize_flux(two_years, flux_vars = "N2O_flux")
+  expect_equal(delta_start_date(out_two$datetime), as.Date("2022-01-01"))
+
+  # pools keep their monthly rows, so one year still runs January to December
+  pool <- make_monthly("TotSoilCarb", function(i) 5 + i / 100, years = 2023) |>
+    dplyr::mutate(variable_type = "pool")
+  out_pool <- annualize_flux(dplyr::bind_rows(pool, one_year), flux_vars = "N2O_flux")
+  pool_rows <- dplyr::filter(out_pool, variable == "TotSoilCarb")
+  expect_equal(delta_start_date(pool_rows$datetime), as.Date("2023-01-01"))
 })
 
 test_that("reporting units: pools to Mg/ha, annual fluxes to kg/ha/yr", {

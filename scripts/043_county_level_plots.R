@@ -1008,6 +1008,14 @@ if (file.exists(delta_csv)) {
     dplyr::filter(!(pft == "annual crop" & model_output == "AGB")) |>
     dplyr::distinct(scenario, pft, model_output)
 
+  # 040 writes no delta rows for a slice with a single date (e.g. one flux year).
+  no_delta_vars <- setdiff(unique(county_summaries$model_output), unique(deltas$model_output))
+  if (length(no_delta_vars) > 0) {
+    PEcAn.logger::logger.info(
+      "no delta rows for ", paste(no_delta_vars, collapse = ", "), "; skipping their delta maps"
+    )
+  }
+
   purrr::pwalk(
     combos_delta,
     function(scenario, pft, model_output) {
