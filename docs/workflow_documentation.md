@@ -327,6 +327,7 @@ Rscript scripts/043_county_level_plots.R
 
 Builds Random Forest models to predict carbon pools for all fields; aggregates to county-level; summarizes variable importance; and produces maps:
 
+- Sum each flux's monthly means into calendar-year totals (`annualize_flux()` in `R/annual_flux.R`); pools keep their monthly means
 - Train models on SIPNET ensemble runs at design points
 - Use environmental covariates to downscale predictions to all fields
 - Aggregate to county-level estimates
@@ -340,7 +341,7 @@ Builds Random Forest models to predict carbon pools for all fields; aggregates t
 - `model_outdir/downscaled_preds.csv`: Per-site, per-ensemble predictions with columns:
   - `site_id`, `scenario`, `pft`, `ensemble`, `c_density_Mg_ha`, `total_c_Mg`, `area_ha`, `county`, `model_output`
 - `model_outdir/downscaled_preds_metadata.json`: Metadata including scenarios list
-- `model_outdir/downscaled_deltas.csv`: Carbon change from simulation start to end per scenario
+- `model_outdir/downscaled_deltas.csv`: Change from the first to the last date of each scenario, PFT, and output (first and last month for pools, first and last calendar year for fluxes); outputs with a single date have no delta rows
 - `model_outdir/training_sites.csv`: Training site list per scenario, PFT, and pool
 - `cache/models/*_models.rds`: Saved RF models per spec
 - `cache/training_data/*_training.csv`: Training covariate matrices per spec

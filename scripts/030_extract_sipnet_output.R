@@ -257,8 +257,8 @@ ens_results <- dplyr::bind_rows(all_scenario_results)
 rm(all_scenario_results)
 
 # Note: monthly means of instantaneous flux rates (kg m-2 s-1) are valid
-# mean rates. Downstream scripts handle the rate -> reporting-unit
-# conversion (e.g. kg ha-1 yr-1).
+# mean rates. 040 sums them into calendar-year totals (annualize_flux in
+# R/annual_flux.R) and converts those to kg ha-1 yr-1.
 if (any(ens_results$variable_type == "flux")) {
     PEcAn.logger::logger.info(
         "Flux variables present; downstream scripts handle the ",

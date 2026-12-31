@@ -48,7 +48,9 @@ The demo dataset includes field data layers for these four Delta counties. Its
 For each plant functional type (PFT), output variable, and scenario, the workflow
 fits one forest per ensemble member using the final available month's values at
 the design points. It also fits forests for the first month to estimate change
-over the simulation period.
+over the simulation period. Flux variables such as `N2O_flux` and `CH4_flux` are
+first summed into calendar-year totals, so their fits use the last and first
+complete years.
 
 This documentation assumes that the steps in
 [Environment setup](CARB-downscaling-setup.md) have been completed. In a new terminal

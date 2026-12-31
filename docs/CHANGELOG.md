@@ -40,6 +40,7 @@ sections to include in release notes:
 
 - ERA5 unit conversions for precipitation, shortwave radiation, and VPD
 - Empty vector handling in mixed-scenario logic (`040_downscale.R`)
+- Flux outputs (`N2O_flux`, `CH4_flux`) are calendar-year totals of the monthly means instead of the last month's rate scaled to a year (ccmmf/organization#285)
 
 ### Changed
 

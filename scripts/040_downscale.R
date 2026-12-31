@@ -50,6 +50,7 @@ PRODUCTION         <- args$mode == "production"
 outputs_to_extract <- strsplit(args$outputs_to_extract, ",")[[1]]
 
 source(file.path(here::here(), "R", "helper.R"))
+source(file.path(here::here(), "R", "annual_flux.R"))
 source(file.path(here::here(), "R", "combine_mixed_crops.R"))
 source(file.path(here::here(), "R", "standardize_cadwr_crops.R"))
 no_cores <- if (!is.null(args$n_cores)) args$n_cores else max(future::availableCores() - 1, 1)
@@ -96,6 +97,12 @@ ensemble_ids <- ensemble_data |>
 
 start_date <- lubridate::as_date(min(ensemble_data$datetime))
 end_date <- lubridate::as_date(max(ensemble_data$datetime))
+
+# Fluxes: sum the monthly means into calendar-year totals (kg m-2 yr-1), each
+# dated 1 January of its year, so the end-date prediction for a flux is the
+# last year's total and the delta is last year minus first year. Pools keep
+# their monthly means (ccmmf/organization#285).
+ensemble_data <- annualize_flux(ensemble_data)
 
 # Load ca_fields. Stash it in memory so back-to-back interactive
 # sessions don't re-read the gpkg.
@@ -237,37 +244,8 @@ extract_oob_r2 <- function(model, y_train = NULL) {
   NA_real_
 }
 
-# Convert model predictions from native to reporting units.
-#   pools  (kg/m2)   -> Mg/ha
-#   fluxes (kg/m2/s) -> kg/ha/yr
-# Works on a single model_output string or a vectorized column passed in
-# from dplyr::mutate (the if_else branch handles the latter).
-convert_to_reporting_units <- function(prediction, model_output) {
-  std_vars <- PEcAn.utils::standard_vars
-
-  flux_vars <- std_vars |>
-    dplyr::filter(stringr::str_detect(tolower(Category), "flux")) |>
-    dplyr::pull(Variable.Name)
-
-  is_flux <- model_output %in% flux_vars
-
-  seconds_per_year <- 365.25 * 86400
-  m2_per_ha <- 1e4
-
-  if (length(is_flux) == 1) {
-    if (is_flux) {
-      prediction * seconds_per_year * m2_per_ha  # kg/m2/s -> kg/ha/yr
-    } else {
-      PEcAn.utils::ud_convert(prediction, "kg/m2", "Mg/ha")
-    }
-  } else {
-    dplyr::if_else(
-      is_flux,
-      prediction * seconds_per_year * m2_per_ha,
-      prediction * 10  # 1 kg/m2 = 10 Mg/ha
-    )
-  }
-}
+# convert_to_reporting_units() is in R/annual_flux.R: pools kg/m2 -> Mg/ha,
+# fluxes (calendar-year totals from annualize_flux) kg/m2/yr -> kg/ha/yr.
 
 # Define design points based on ensemble data.
 # TODO: move this sanitization upstream to when ens data is created (030_extract_sipnet_output.R)
@@ -507,7 +485,12 @@ for (scenario_i in scenarios) {
         next
       }
 
-      # Determine per-slice end date and warn if ensembles disagree
+      # Determine per-slice start and end dates and warn if ensembles disagree.
+      # Pools are monthly means, so these are the first and last months; flux
+      # rows are annual totals dated 1 January, so these are the first and
+      # last years. A slice with a single date (e.g. one complete flux year)
+      # has no start date, so it gets no start-date fit and no delta.
+      slice_start_date <- delta_start_date(train_ens$datetime)
       slice_end_date <- as.Date(max(train_ens$datetime))
       end_by_ens <- train_ens |>
         dplyr::group_by(ensemble) |>
@@ -587,13 +570,21 @@ for (scenario_i in scenarios) {
     )
     log_mem(paste0("After downscaling ", pool, " (", pft_i, ") :: "))
     # Also compute start-date predictions to enable delta maps
-    start_obj <- downscale_model_output(
-      date = start_date,
-      model_output = pool,
-      train_ensemble_data = train_ens,
-      train_site_coords = train_pts,
-      pred_covariates = pred_covs
-    )
+    start_obj <- NULL
+    if (is.null(slice_start_date)) {
+      PEcAn.logger::logger.warn(
+        "Only one date (", slice_end_date, ") for ", scenario_i, "::", pft_i, "::", pool,
+        "; skipping the start-date fit and delta"
+      )
+    } else {
+      start_obj <- downscale_model_output(
+        date = slice_start_date,
+        model_output = pool,
+        train_ensemble_data = train_ens,
+        train_site_coords = train_pts,
+        pred_covariates = pred_covs
+      )
+    }
 
     # Save models and VI metrics if available from downscale outputs
     if (!is.null(result) && !is.null(result$model)) {
@@ -841,15 +832,24 @@ if (length(woody_label) == 0 || length(annual_label) == 0) {
         dplyr::distinct()
       
       # Annual predictions at start and end dates on woody sites
+      annual_start_date <- delta_start_date(train_ens_annual$datetime)
+      annual_end_date <- as.Date(max(train_ens_annual$datetime))
+      if (is.null(annual_start_date)) {
+        PEcAn.logger::logger.warn(
+          "Only one date (", annual_end_date, ") for ", annual_label, "::", pool,
+          "; skipping the start-date fit and mixed scenario for this pool"
+        )
+        next
+      }
       annual_start_obj <- downscale_model_output(
-        date = start_date,
+        date = annual_start_date,
         model_output = pool,
         train_ensemble_data = train_ens_annual,
         train_site_coords = train_pts_annual,
         pred_covariates = pred_cov_mixed
       )
       annual_end_obj <- downscale_model_output(
-        date = end_date,
+        date = annual_end_date,
         model_output = pool,
         train_ensemble_data = train_ens_annual,
         train_site_coords = train_pts_annual,
@@ -1000,7 +1000,12 @@ metadata <- list(
     pft = "Plant functional type",
     scenario = "Management scenario (baseline, compost, etc.)",
     ensemble = "Ensemble member identifier",
-    density_per_ha = "Predicted density per hectare: Mg/ha for pools, kg/ha/yr for fluxes",
+    density_per_ha = paste(
+      "Predicted density per hectare. Pools: Mg C/ha at end_date (monthly mean).",
+      "Fluxes: calendar-year total for the last full year, in native element",
+      "mass: kg N/ha/yr for N2O_flux (N2O-N) and kg C/ha/yr for CH4_flux",
+      "(CH4-C); multiply by 44/28 or 16/12 for gas mass."
+    ),
     total_per_field = "Predicted total per field: density_per_ha * area_ha",
     area_ha = "Field area in hectares",
     county = "California county name where the field is located",
